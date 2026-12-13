@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PrimaryButton from './PrimaryButton';
 import styles from './PlaneCard.module.css';
 
@@ -21,7 +22,9 @@ export default function PlaneCard({ plane }) {
       </dl>
       <div className={styles.bottom}>
         <strong className={styles.price}>$ {plane.price}M</strong>
-        <PrimaryButton kind="hollow">View more</PrimaryButton>
+        <PrimaryButton as={Link} to={`/catalog/${plane.id}`} kind="hollow">
+          View more
+        </PrimaryButton>
       </div>
     </li>
   );

@@ -19,6 +19,7 @@
 | 5 | CRUD JS App: Backend (REST API) | `planes-app/, api/` | `lab-5` |
 | 6 | React.js: Home page | `shop/` | `lab-6` |
 | 7 | React.js: Catalog page, маршрутизація | `shop/` | `lab-7` |
+| 8 | React.js: Item page, інтерактивність | `shop/` | `lab-8` |
 
 ## Lab 1. Simple landing page
 
@@ -110,3 +111,10 @@ npm start            # http://localhost:3000
 - Перемикання сторінок — **react-router-dom**: `BrowserRouter` в `index.js`, `Routes`/`Route` в `App.js`, `NavLink` у меню (активний пункт підсвічується).
 - UI-елементи оформлені окремими компонентами: `ui/PrimaryButton.jsx`, `ui/Select.jsx`, `ui/PlaneCard.jsx`, `ui/FilterBar.jsx`.
 - Фільтри, пошук і «View more» поки тільки намальовані — логіка додається в Lab 8.
+
+## Lab 8. React.js: Item page
+
+- **Стан.** Список літаків лежить у стані кореневого компонента (`useState` в `App.js`) і передається сторінкам через props; класових компонентів і `this.state` немає.
+- **Home.** «View more» дописує ще три картки на ту саму сторінку.
+- **Catalog.** Фільтри за типом літака, кількістю пасажирів і ціною застосовуються кнопкою «Apply»; пошук за назвою або виробником працює під час введення. `FilterBar` — керований компонент.
+- **Item.** Нова сторінка `/catalog/:planeId` (`useParams`): «View more» на картці відкриває сторінку саме цього літака з даними зі стану. Є лічильник часток (ціна перераховується) і вибір варіанту передачі.

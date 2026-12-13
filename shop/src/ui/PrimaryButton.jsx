@@ -1,9 +1,12 @@
 import styles from './PrimaryButton.module.css';
 
-export default function PrimaryButton({ kind = 'solid', children, ...rest }) {
+// "as" lets the same styles be used for a <button> and for a router <Link>
+export default function PrimaryButton({ kind = 'solid', as: Tag = 'button', children, ...rest }) {
+  const extra = Tag === 'button' ? { type: 'button' } : {};
+
   return (
-    <button className={`${styles.button} ${styles[kind]}`} type="button" {...rest}>
+    <Tag className={`${styles.button} ${styles[kind]}`} {...extra} {...rest}>
       {children}
-    </button>
+    </Tag>
   );
 }
