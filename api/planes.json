@@ -1,0 +1,9 @@
+[
+  { "id": 1, "name": "Boeing 737-800", "passengers": 189, "fuelCapacity": 26000 },
+  { "id": 2, "name": "Airbus A320neo", "passengers": 180, "fuelCapacity": 23700 },
+  { "id": 3, "name": "Antonov An-148", "passengers": 85, "fuelCapacity": 12050 },
+  { "id": 4, "name": "Cessna Citation CJ4", "passengers": 10, "fuelCapacity": 3300 },
+  { "id": 5, "name": "Embraer E195", "passengers": 120, "fuelCapacity": 16150 },
+  { "id": 6, "name": "Bombardier CRJ900", "passengers": 90, "fuelCapacity": 10900 },
+  { "id": 7, "name": "Boeing 787-9 Dreamliner", "passengers": 290, "fuelCapacity": 126350 }
+]

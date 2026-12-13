@@ -41,9 +41,11 @@ function readFields() {
 }
 
 async function prefill() {
-  const plane = planeStore.find(editedId);
-  if (!plane) {
-    await showNotice('error', 'Plane not found', ['Open the list and press "Edit" next to a plane']);
+  let plane;
+  try {
+    plane = await planeApi.get(editedId); // GET /planes/:id
+  } catch (error) {
+    await showNotice('error', 'Plane not found', [error.message]);
     location.href = 'index.html';
     return;
   }
@@ -62,10 +64,15 @@ planeForm.addEventListener('submit', async (event) => {
   }
 
   const fields = readFields();
-  if (editedId) {
-    planeStore.update(editedId, fields);
-  } else {
-    planeStore.create(fields);
+  try {
+    if (editedId) {
+      await planeApi.update(editedId, fields); // PUT /planes/:id
+    } else {
+      await planeApi.create(fields); // POST /planes
+    }
+  } catch (error) {
+    showNotice('error', 'Server refused the request', [error.message]);
+    return;
   }
 
   await showNotice('success', editedId ? 'Plane updated' : 'Plane added', [

@@ -16,6 +16,7 @@
 | 2 | Advanced landing: адаптивність, гамбургер, анімації | `site/` | `lab-2` |
 | 3 | CRUD JS App: View page | `planes-app/` | `lab-3` |
 | 4 | CRUD JS App: Create/Edit pages | `planes-app/` | `lab-4` |
+| 5 | CRUD JS App: Backend (REST API) | `planes-app/, api/` | `lab-5` |
 
 ## Lab 1. Simple landing page
 
@@ -59,3 +60,28 @@
 - Поки немає сервера, літаки зберігаються в `localStorage` (`scripts/planeStore.js`).
 
 Запуск: відкрити `planes-app/index.html` → «Add plane» або «Edit» у рядку таблиці.
+
+## Lab 5. CRUD JavaScript App: Backend
+
+Власний REST API на **Node.js без фреймворків** — лише вбудований модуль `http` (`api/server.js`), тому `npm install` не потрібен. Робота з файлом `planes.json` винесена в `api/repository.js`. CORS дозволено заголовками `Access-Control-Allow-*`, preflight-запит `OPTIONS` обробляється окремо.
+
+```
+GET    /planes        список літаків
+GET    /planes/:id    один літак
+POST   /planes        створити           -> 201
+PUT    /planes/:id    оновити            -> 200
+DELETE /planes/:id    видалити           -> 204
+```
+
+Невалідні дані — `400` з переліком проблем, неіснуючий id — `404`.
+
+На фронтенді всі запити зібрані в об'єкті `planeApi` (`planes-app/scripts/planeApi.js`, `fetch` + `async/await`). У таблиці з'явилася кнопка **Delete**, сторінка редагування тепер справді оновлює запис (`PUT`).
+
+Запуск:
+
+```bash
+cd api
+npm start            # http://localhost:8080/planes
+```
+
+Потім відкрити `planes-app/index.html`.

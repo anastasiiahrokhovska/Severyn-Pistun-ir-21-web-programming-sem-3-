@@ -8,9 +8,9 @@ const sortField = document.querySelector('#sort-field');
 const totalButton = document.querySelector('#total-button');
 const totalOutput = document.querySelector('#total-output');
 
-// current state of the page; the planes come from localStorage (scripts/planeStore.js)
+// current state of the page; the planes are loaded from the REST API (scripts/planeApi.js)
 const state = {
-  planes: planeStore.readAll(),
+  planes: [],
   query: '',
   sort: 'none',
 };
@@ -39,6 +39,7 @@ function createRow(plane, index) {
       <td>
         <div class="planes__actions">
           <a class="action action--plain" href="edit.html?id=${plane.id}">Edit</a>
+          <button class="action action--danger" type="button" data-remove="${plane.id}">Delete</button>
         </div>
       </td>
     </tr>`;
@@ -74,4 +75,28 @@ sortField.addEventListener('change', () => {
 
 totalButton.addEventListener('click', countPassengers);
 
-draw();
+// READ: GET /planes
+async function load() {
+  try {
+    state.planes = await planeApi.list();
+    draw();
+  } catch (error) {
+    note.textContent = error.message;
+  }
+}
+
+// DELETE: DELETE /planes/:id (event delegation - one listener for the whole table)
+tableBody.addEventListener('click', async (event) => {
+  const id = event.target.dataset.remove;
+  if (!id) return;
+
+  event.target.disabled = true;
+  try {
+    await planeApi.remove(id);
+    await load();
+  } catch (error) {
+    note.textContent = error.message;
+  }
+});
+
+load();

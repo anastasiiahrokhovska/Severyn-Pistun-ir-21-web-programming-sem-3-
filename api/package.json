@@ -1,0 +1,9 @@
+{
+  "name": "planes-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for the aircraft registry, written with the built-in Node.js http module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
