@@ -1,0 +1,33 @@
+.page-footer {
+  padding: 34px 0 40px;
+  background: var(--lavender);
+}
+
+.page-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #c9d0ee;
+}
+
+.page-footer__copy {
+  font-size: 13px;
+}
+
+.page-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-top: 24px;
+}
+
+.page-footer__links {
+  display: flex;
+  gap: 56px;
+}
+
+.page-footer__link {
+  font-size: 14px;
+}

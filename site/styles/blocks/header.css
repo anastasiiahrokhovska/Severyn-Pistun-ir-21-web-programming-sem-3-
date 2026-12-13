@@ -1,0 +1,24 @@
+.page-header {
+  padding: 28px 0;
+}
+
+.page-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-menu__items {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.main-menu__link {
+  font-size: 14px;
+}
+
+.brand {
+  position: relative;
+  z-index: 30;
+}

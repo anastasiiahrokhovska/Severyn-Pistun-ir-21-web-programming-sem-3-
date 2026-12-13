@@ -1,0 +1,19 @@
+.about {
+  padding: 60px 0 90px;
+}
+
+.about__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.about__text {
+  flex: 1 1 440px;
+}
+
+.about__picture {
+  flex: 0 1 480px;
+  min-width: 0;
+}

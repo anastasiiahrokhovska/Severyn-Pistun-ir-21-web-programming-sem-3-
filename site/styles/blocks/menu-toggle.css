@@ -1,0 +1,63 @@
+/* Hamburger without JavaScript: a hidden checkbox keeps the open/closed state */
+.menu-toggle__state {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-toggle {
+  display: none;
+  position: relative;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.menu-toggle__bar,
+.menu-toggle__bar::before,
+.menu-toggle__bar::after {
+  position: absolute;
+  left: 8px;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--navy);
+  transition: transform 0.3s ease, top 0.3s ease, background-color 0.3s ease;
+}
+
+.menu-toggle__bar {
+  top: 20px;
+}
+
+.menu-toggle__bar::before,
+.menu-toggle__bar::after {
+  content: "";
+  left: 0;
+}
+
+.menu-toggle__bar::before {
+  top: -9px;
+}
+
+.menu-toggle__bar::after {
+  top: 9px;
+}
+
+.menu-toggle__state:checked + .menu-toggle .menu-toggle__bar {
+  background: transparent;
+}
+
+.menu-toggle__state:checked + .menu-toggle .menu-toggle__bar::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle__state:checked + .menu-toggle .menu-toggle__bar::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.menu-toggle__state:focus-visible + .menu-toggle {
+  outline: 2px solid var(--navy);
+}

@@ -1,0 +1,21 @@
+.intro {
+  padding: 70px 0 90px;
+  overflow: hidden;
+}
+
+.intro__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 70px;
+}
+
+.intro__text {
+  flex: 1 1 440px;
+  padding-top: 10px;
+}
+
+.intro__picture {
+  flex: 0 1 620px;
+  min-width: 0;
+  margin-top: 20px;
+}

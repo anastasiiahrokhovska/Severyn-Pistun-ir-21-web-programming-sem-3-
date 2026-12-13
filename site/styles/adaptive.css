@@ -1,0 +1,132 @@
+/* ---------- 4K and other very wide screens ---------- */
+@media (min-width: 2000px) {
+  :root {
+    --page-width: 1400px;
+  }
+
+  body {
+    font-size: 19px;
+  }
+}
+
+/* ---------- small laptops, tablets (landscape) ---------- */
+@media (max-width: 1080px) {
+  .main-menu__items {
+    gap: 24px;
+  }
+
+  .intro__row,
+  .about__row {
+    gap: 36px;
+  }
+
+  .features {
+    gap: 28px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+}
+
+/* ---------- tablets (portrait), phones: hamburger menu ---------- */
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  .menu-toggle__state:checked ~ .main-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .main-menu__items {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .main-menu__link {
+    font-size: 22px;
+  }
+
+  .intro {
+    padding: 24px 0 48px;
+  }
+
+  .intro__row,
+  .about__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intro__text,
+  .about__text,
+  .intro__picture,
+  .about__picture {
+    flex: none;
+    width: 100%;
+  }
+
+  .about__picture {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .about,
+  .pricing {
+    padding: 40px 0 60px;
+  }
+
+  .heading {
+    font-size: 24px;
+  }
+
+  .feature {
+    width: auto;
+    flex: 1;
+  }
+
+  .pricing__plans {
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+
+  .plan {
+    max-width: none;
+  }
+
+  .page-footer__links {
+    gap: 32px;
+  }
+}
+
+/* ---------- 320px (iPhone 5s) ---------- */
+@media (max-width: 380px) {
+  .wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .features {
+    flex-direction: column;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+}

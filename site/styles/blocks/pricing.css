@@ -1,0 +1,41 @@
+.pricing {
+  padding: 50px 0 110px;
+}
+
+.pricing__lead {
+  max-width: 580px;
+}
+
+.pricing__plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.plan {
+  max-width: 290px;
+}
+
+.plan__price {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.plan__name {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.plan__text {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.plan .btn {
+  margin-top: 14px;
+}
