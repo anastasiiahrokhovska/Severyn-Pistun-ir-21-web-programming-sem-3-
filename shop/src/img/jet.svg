@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none">
+  <rect width="600" height="440" rx="28" fill="#DDE3FB"/>
+  <circle cx="490" cy="90" r="44" fill="#F7CC47"/>
+  <g fill="#fff"><ellipse cx="120" cy="110" rx="70" ry="22"/><ellipse cx="170" cy="92" rx="46" ry="20"/><ellipse cx="420" cy="330" rx="90" ry="24"/><ellipse cx="350" cy="346" rx="60" ry="18"/></g>
+  <path d="M90 250c0-14 20-26 60-26h290c50 0 90 16 90 30s-40 26-90 26H150c-40 0-60-16-60-30z" fill="#fff" stroke="#18214D" stroke-width="5"/>
+  <path d="M250 262l-70 100h44l110-100zM270 226l-40-70h34l80 70z" fill="#2F5BEA" stroke="#18214D" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 236l-30-70h36l50 60z" fill="#2F5BEA" stroke="#18214D" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M470 236c20 2 36 8 48 16h-60z" fill="#18214D"/>
+  <g fill="#18214D"><circle cx="200" cy="246" r="6"/><circle cx="230" cy="246" r="6"/><circle cx="350" cy="246" r="6"/><circle cx="380" cy="246" r="6"/><circle cx="410" cy="246" r="6"/><circle cx="440" cy="246" r="6"/></g>
+</svg>

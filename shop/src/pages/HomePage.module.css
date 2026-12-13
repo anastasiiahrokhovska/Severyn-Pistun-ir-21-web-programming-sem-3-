@@ -1,0 +1,25 @@
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.more {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.moreButton {
+  padding: 13px 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--blue-500);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moreButton:hover {
+  background: var(--blue-700);
+}

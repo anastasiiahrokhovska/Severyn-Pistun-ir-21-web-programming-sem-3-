@@ -1,0 +1,24 @@
+.list {
+  display: flex;
+  gap: 8px;
+}
+
+.link,
+.current {
+  display: block;
+  padding: 8px 18px;
+  border-radius: 8px;
+  color: #c5cbe6;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.current {
+  background: var(--blue-500);
+  color: #ffffff;
+  font-weight: 700;
+}

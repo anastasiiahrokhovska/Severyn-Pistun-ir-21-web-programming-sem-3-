@@ -1,0 +1,23 @@
+.header {
+  background: var(--navy-900);
+  color: #ffffff;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--yellow);
+}

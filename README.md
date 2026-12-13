@@ -17,6 +17,7 @@
 | 3 | CRUD JS App: View page | `planes-app/` | `lab-3` |
 | 4 | CRUD JS App: Create/Edit pages | `planes-app/` | `lab-4` |
 | 5 | CRUD JS App: Backend (REST API) | `planes-app/, api/` | `lab-5` |
+| 6 | React.js: Home page | `shop/` | `lab-6` |
 
 ## Lab 1. Simple landing page
 
@@ -85,3 +86,19 @@ npm start            # http://localhost:8080/planes
 ```
 
 Потім відкрити `planes-app/index.html`.
+
+## Lab 6. React.js: Home page
+
+SPA-магазин **AeroMarket** («продаємо» літаки з варіанту 1). Проєкт згенеровано `create-react-app`, файл `public/index.html` не редагувався.
+
+- лише функціональні компоненти, по одному на файл: `layout/SiteHeader`, `layout/MainNav`, `layout/SiteFooter`, `ui/Banner`, `ui/FeatureCard`, `pages/HomePage`;
+- стилі — **CSS Modules** (`*.module.css` поруч із компонентом) плюс `styles/global.css` зі змінними;
+- сторінка відповідає wireframe: шапка з навігацією, банер, три картки, кнопка «View more», футер.
+
+Запуск:
+
+```bash
+cd shop
+npm install
+npm start            # http://localhost:3000
+```

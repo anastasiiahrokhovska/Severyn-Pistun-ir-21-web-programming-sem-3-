@@ -1,0 +1,30 @@
+.card {
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--blue-500);
+  border-radius: 14px;
+  background: #ffffff;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(24, 33, 77, 0.1);
+}
+
+.number {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--blue-500);
+}
+
+.heading {
+  margin: 6px 0 8px;
+  font-size: 20px;
+  color: var(--navy-900);
+}
+
+.text {
+  color: var(--grey);
+}
