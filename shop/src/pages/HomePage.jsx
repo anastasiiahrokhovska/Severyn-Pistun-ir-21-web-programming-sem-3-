@@ -1,5 +1,6 @@
 import Banner from '../ui/Banner';
 import FeatureCard from '../ui/FeatureCard';
+import PrimaryButton from '../ui/PrimaryButton';
 import styles from './HomePage.module.css';
 
 const features = [
@@ -20,7 +21,7 @@ export default function HomePage() {
         ))}
       </section>
       <div className={styles.more}>
-        <button className={styles.moreButton} type="button">View more</button>
+        <PrimaryButton>View more</PrimaryButton>
       </div>
     </>
   );

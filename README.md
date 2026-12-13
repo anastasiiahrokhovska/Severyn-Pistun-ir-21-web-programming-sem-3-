@@ -18,6 +18,7 @@
 | 4 | CRUD JS App: Create/Edit pages | `planes-app/` | `lab-4` |
 | 5 | CRUD JS App: Backend (REST API) | `planes-app/, api/` | `lab-5` |
 | 6 | React.js: Home page | `shop/` | `lab-6` |
+| 7 | React.js: Catalog page, маршрутизація | `shop/` | `lab-7` |
 
 ## Lab 1. Simple landing page
 
@@ -102,3 +103,10 @@ cd shop
 npm install
 npm start            # http://localhost:3000
 ```
+
+## Lab 7. React.js: Catalog page
+
+- Сторінка `pages/CatalogPage` — список літаків виводиться методом `array.map()` (дані поки що в `src/planes.js`).
+- Перемикання сторінок — **react-router-dom**: `BrowserRouter` в `index.js`, `Routes`/`Route` в `App.js`, `NavLink` у меню (активний пункт підсвічується).
+- UI-елементи оформлені окремими компонентами: `ui/PrimaryButton.jsx`, `ui/Select.jsx`, `ui/PlaneCard.jsx`, `ui/FilterBar.jsx`.
+- Фільтри, пошук і «View more» поки тільки намальовані — логіка додається в Lab 8.

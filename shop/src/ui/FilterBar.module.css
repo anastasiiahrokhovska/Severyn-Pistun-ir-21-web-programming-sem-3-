@@ -1,0 +1,30 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.search {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.search span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey);
+}
+
+.search input {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}

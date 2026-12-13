@@ -1,0 +1,19 @@
+.wrap {
+  display: grid;
+  gap: 5px;
+}
+
+.caption {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey);
+}
+
+.select {
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+}

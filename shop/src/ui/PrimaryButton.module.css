@@ -1,0 +1,30 @@
+.button {
+  display: inline-block;
+  padding: 11px 26px;
+  border: 2px solid var(--blue-500);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.solid {
+  background: var(--blue-500);
+  color: #ffffff;
+}
+
+.solid:hover {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+}
+
+.hollow {
+  background: transparent;
+  color: var(--blue-700);
+}
+
+.hollow:hover {
+  background: var(--blue-100);
+}

@@ -1,0 +1,67 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.cover {
+  height: 120px;
+  padding: 14px;
+  background: repeating-linear-gradient(135deg, #cdd6f7 0 18px, #dde3fb 18px 36px);
+}
+
+.type {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--navy-900);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.title {
+  padding: 16px 18px 0;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: var(--navy-900);
+}
+
+.maker {
+  padding: 2px 18px 0;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+.facts {
+  display: flex;
+  gap: 28px;
+  margin: 14px 18px;
+}
+
+.facts dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  font-size: 20px;
+  color: var(--blue-700);
+}
