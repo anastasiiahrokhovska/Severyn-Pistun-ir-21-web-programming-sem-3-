@@ -1,0 +1,157 @@
+:root {
+  --blue: #2f5bea;
+  --navy: #18214d;
+  --line: #d9deee;
+  --paper: #f7f8fc;
+  --red: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 15px;
+  color: #1b1f3a;
+  background: var(--paper);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 18px 40px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.topbar__logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.topbar__nav {
+  display: flex;
+  gap: 24px;
+}
+
+.topbar__link {
+  color: #c5cbe6;
+  text-decoration: none;
+}
+
+.topbar__link--current {
+  color: #ffffff;
+  border-bottom: 2px solid #f7cc47;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.content__note {
+  color: #6e7191;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.toolbar__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #6e7191;
+}
+
+.toolbar__inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar__total {
+  min-width: 60px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.field {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: #ffffff;
+}
+
+.action {
+  padding: 9px 18px;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action--plain {
+  background: #ffffff;
+  color: var(--blue);
+}
+
+.action--danger {
+  border-color: var(--red);
+  background: #ffffff;
+  color: var(--red);
+}
+
+.planes {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.planes th,
+.planes td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.planes th {
+  background: #e7ecff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.planes tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.planes tbody tr:hover {
+  background: #f3f5ff;
+}
+
+.planes__actions {
+  display: flex;
+  gap: 8px;
+}

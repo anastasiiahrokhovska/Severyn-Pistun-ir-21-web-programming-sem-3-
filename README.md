@@ -14,6 +14,7 @@
 |------|----------|-----------|-----|
 | 1 | Simple landing page | `site/` | `lab-1` |
 | 2 | Advanced landing: адаптивність, гамбургер, анімації | `site/` | `lab-2` |
+| 3 | CRUD JS App: View page | `planes-app/` | `lab-3` |
 
 ## Lab 1. Simple landing page
 
@@ -34,3 +35,17 @@
 - **Структура стилів.** `styles/main.css` лише підключає частини через `@import`: `base/` (змінні, reset, спільні класи) і `blocks/` (окремий файл на кожен блок сторінки).
 
 Запуск: відкрити `site/index.html` і змінювати ширину вікна браузера.
+
+## Lab 3. CRUD JavaScript App: View Page
+
+Реєстр літаків на чистому JavaScript. Дані — масив об'єктів класу `Plane` (`scripts/planes.js`) з полями варіанту: `name`, `passengers`, `fuelCapacity`.
+
+| Операція | Як зроблено |
+|----------|-------------|
+| Пошук за назвою | `Array.filter()`, спрацьовує під час введення |
+| Сортування (об'єм баків ↑/↓, кількість пасажирів ↓) | `Array.sort()` з набором компараторів |
+| Підрахунок пасажирських місць у показаних літаках | `Array.reduce()` |
+
+Рядки таблиці створюються через `Array.map()` і вставляються в DOM (`querySelector`, `innerHTML`). Логіка — у `scripts/view.js`.
+
+Запуск: відкрити `planes-app/index.html`.

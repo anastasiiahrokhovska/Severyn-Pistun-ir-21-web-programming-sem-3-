@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aircraft registry</title>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar__logo">Aircraft registry</span>
+    <nav class="topbar__nav">
+      <a class="topbar__link topbar__link--current" href="index.html">All planes</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="toolbar">
+      <div class="toolbar__group">
+        <label class="toolbar__label" for="search-field">Search by name</label>
+        <div class="toolbar__inline">
+          <input class="field" id="search-field" type="text" placeholder="e.g. Boeing">
+          <button class="action action--plain" id="search-reset" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="toolbar__group">
+        <label class="toolbar__label" for="sort-field">Sort</label>
+        <select class="field" id="sort-field">
+          <option value="none">Without sorting</option>
+          <option value="fuel-asc">Fuel tank: small to large</option>
+          <option value="fuel-desc">Fuel tank: large to small</option>
+          <option value="passengers-desc">Passengers: more first</option>
+        </select>
+      </div>
+      <div class="toolbar__group">
+        <span class="toolbar__label">Seats on shown planes</span>
+        <div class="toolbar__inline">
+          <button class="action" id="total-button" type="button">Count total</button>
+          <output class="toolbar__total" id="total-output">—</output>
+        </div>
+      </div>
+    </section>
+
+    <table class="planes">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Passengers</th>
+          <th>Fuel tank, L</th>
+        </tr>
+      </thead>
+      <tbody id="planes-body"></tbody>
+    </table>
+    <p class="content__note" id="planes-note"></p>
+  </main>
+
+  <script src="scripts/planes.js"></script>
+  <script src="scripts/view.js"></script>
+</body>
+</html>
