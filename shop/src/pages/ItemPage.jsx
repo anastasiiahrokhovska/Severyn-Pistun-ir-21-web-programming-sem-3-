@@ -1,18 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PrimaryButton from '../ui/PrimaryButton';
 import Select from '../ui/Select';
+import Spinner from '../ui/Spinner';
+import planeService from '../services/planeService';
 import styles from './ItemPage.module.css';
 
 const handoverChoices = [['with-crew', 'With crew'], ['empty', 'Aircraft only']];
 
-export default function ItemPage({ planes }) {
+export default function ItemPage() {
   const { planeId } = useParams();
   const [shares, setShares] = useState(10);
   const [handover, setHandover] = useState('with-crew');
 
-  // the plane is taken from the state of the application by id from the URL
-  const plane = planes.find((item) => String(item.id) === planeId);
+  const [plane, setPlane] = useState(undefined); // undefined - still loading, null - not found
+
+  // the plane is requested from the API by id from the URL
+  useEffect(() => {
+    setPlane(undefined);
+    planeService.findOne(planeId).then(setPlane).catch(() => setPlane(null));
+  }, [planeId]);
+
+  if (plane === undefined) {
+    return <Spinner label="Loading the plane..." />;
+  }
 
   if (!plane) {
     return (

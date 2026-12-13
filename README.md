@@ -20,6 +20,7 @@
 | 6 | React.js: Home page | `shop/` | `lab-6` |
 | 7 | React.js: Catalog page, маршрутизація | `shop/` | `lab-7` |
 | 8 | React.js: Item page, інтерактивність | `shop/` | `lab-8` |
+| 9 | React.js: REST API через axios, Spinner | `shop/, api/` | `lab-9` |
 
 ## Lab 1. Simple landing page
 
@@ -118,3 +119,18 @@ npm start            # http://localhost:3000
 - **Home.** «View more» дописує ще три картки на ту саму сторінку.
 - **Catalog.** Фільтри за типом літака, кількістю пасажирів і ціною застосовуються кнопкою «Apply»; пошук за назвою або виробником працює під час введення. `FilterBar` — керований компонент.
 - **Item.** Нова сторінка `/catalog/:planeId` (`useParams`): «View more» на картці відкриває сторінку саме цього літака з даними зі стану. Є лічильник часток (ціна перераховується) і вибір варіанту передачі.
+
+## Lab 9. React.js: Connecting to REST API
+
+- HTTP-запити виконує **axios**; увесь код роботи з API зібрано в одному файлі `shop/src/services/planeService.js`.
+- **Catalog** отримує літаки з бекенду: `GET /planes`. Після «Apply» відправляється новий запит, фільтри йдуть URL-параметрами, наприклад `GET /planes?minPassengers=100&maxPrice=50`. Текстовий пошук лишився на клієнті.
+- **Item** завантажує один літак: `GET /planes/:id`.
+- До отримання відповіді показується компонент **`Spinner`** (CSS-анімація). Щоб його було видно на локальному сервері, API відповідає з паузою 700 мс (`DELAY`).
+- API з Lab 5 доповнено: фільтри в query-рядку та поля `maker`, `type`, `price`, `about`.
+
+Запуск у двох терміналах:
+
+```bash
+cd api  && npm start                    # http://localhost:8080
+cd shop && npm install && npm start     # http://localhost:3000
+```

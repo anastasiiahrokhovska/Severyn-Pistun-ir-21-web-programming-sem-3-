@@ -43,7 +43,33 @@ function validate(body) {
   return problems;
 }
 
-const pickFields = ({ name, passengers, fuelCapacity }) => ({ name: name.trim(), passengers, fuelCapacity });
+// maker, type, price and about are used by the React shop; the simple CRUD pages do not send them
+const pickFields = ({ name, passengers, fuelCapacity, maker, type, price, about }) => ({
+  name: name.trim(),
+  passengers,
+  fuelCapacity,
+  ...(maker && { maker }),
+  ...(type && { type }),
+  ...(price && { price }),
+  ...(about && { about }),
+});
+
+const DEFAULTS = { maker: 'Unknown', type: 'Airliner', price: 10, about: '' };
+
+// pause before every answer, so the spinner in the React shop can be seen
+const DELAY = Number(process.env.DELAY ?? 700);
+const pause = () => new Promise((resolve) => setTimeout(resolve, DELAY));
+
+// GET /planes?type=Airliner&minPassengers=100&maxPrice=50
+function applyFilters(planes, params) {
+  const type = params.get('type');
+  const minPassengers = Number(params.get('minPassengers')) || 0;
+  const maxPrice = Number(params.get('maxPrice')) || Infinity;
+
+  return planes.filter(
+    (plane) => (!type || plane.type === type) && plane.passengers >= minPassengers && plane.price <= maxPrice
+  );
+}
 
 async function handle(request, response) {
   const url = new URL(request.url, `http://${request.headers.host}`);
@@ -56,8 +82,10 @@ async function handle(request, response) {
 
   const id = match[1] ? Number(match[1]) : null;
 
+  await pause();
+
   if (method === 'GET' && id === null) {
-    return send(response, 200, await repository.readAll());
+    return send(response, 200, applyFilters(await repository.readAll(), url.searchParams));
   }
 
   if (method === 'GET') {
@@ -69,7 +97,7 @@ async function handle(request, response) {
     const body = await readBody(request);
     const problems = validate(body);
     if (problems.length) return send(response, 400, { error: problems.join('; ') });
-    return send(response, 201, await repository.insert(pickFields(body)));
+    return send(response, 201, await repository.insert({ ...DEFAULTS, ...pickFields(body) }));
   }
 
   if (method === 'PUT' && id !== null) {
