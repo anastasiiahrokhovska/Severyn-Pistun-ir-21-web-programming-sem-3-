@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import PrimaryButton from '../ui/PrimaryButton';
 import Select from '../ui/Select';
 import Spinner from '../ui/Spinner';
 import planeService from '../services/planeService';
+import { addPlane } from '../store/actions';
 import styles from './ItemPage.module.css';
 
 const handoverChoices = [['with-crew', 'With crew'], ['empty', 'Aircraft only']];
 
 export default function ItemPage() {
   const { planeId } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [shares, setShares] = useState(10);
   const [handover, setHandover] = useState('with-crew');
 
@@ -35,6 +39,12 @@ export default function ItemPage() {
   }
 
   const total = (plane.price * shares) / 10; // price is in $M, one share = 10%
+
+  // redux flow: dispatch(action) -> reducer -> new state of the store
+  const putIntoCart = () => {
+    dispatch(addPlane(plane, shares, handover));
+    navigate('/cart');
+  };
 
   return (
     <article className={styles.item}>
@@ -79,7 +89,7 @@ export default function ItemPage() {
         <p className={styles.price}>Price: <strong>$ {total}M</strong></p>
         <div className={styles.buttons}>
           <PrimaryButton as={Link} to="/catalog" kind="hollow">Go back</PrimaryButton>
-          <PrimaryButton>Add to cart</PrimaryButton>
+          <PrimaryButton onClick={putIntoCart}>Add to cart</PrimaryButton>
         </div>
       </div>
     </article>

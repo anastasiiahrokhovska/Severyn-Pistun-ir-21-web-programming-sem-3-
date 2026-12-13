@@ -22,3 +22,13 @@
   color: #ffffff;
   font-weight: 700;
 }
+
+.counter {
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: var(--navy-900);
+  font-size: 12px;
+  font-weight: 700;
+}

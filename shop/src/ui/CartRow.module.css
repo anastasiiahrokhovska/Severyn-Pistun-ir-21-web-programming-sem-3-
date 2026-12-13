@@ -1,0 +1,61 @@
+.row td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.row strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  color: var(--navy-900);
+}
+
+.row small {
+  color: var(--grey);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stepper button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: var(--blue-100);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  color: #b3b8cc;
+  cursor: not-allowed;
+}
+
+.stepper span {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cost {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+.remove {
+  padding: 8px 14px;
+  border: 1px solid #c0392b;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #c0392b;
+  font: inherit;
+  cursor: pointer;
+}

@@ -28,3 +28,8 @@
 .hollow:hover {
   background: var(--blue-100);
 }
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

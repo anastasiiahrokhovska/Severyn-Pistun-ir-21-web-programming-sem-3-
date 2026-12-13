@@ -21,6 +21,7 @@
 | 7 | React.js: Catalog page, маршрутизація | `shop/` | `lab-7` |
 | 8 | React.js: Item page, інтерактивність | `shop/` | `lab-8` |
 | 9 | React.js: REST API через axios, Spinner | `shop/, api/` | `lab-9` |
+| 10 | React.js: Redux, Cart page | `shop/` | `lab-10` |
 
 ## Lab 1. Simple landing page
 
@@ -134,3 +135,19 @@ npm start            # http://localhost:3000
 cd api  && npm start                    # http://localhost:8080
 cd shop && npm install && npm start     # http://localhost:3000
 ```
+
+## Lab 10. React.js: Redux — Cart page
+
+- Додано **redux** і **react-redux**. Частини Redux розкладені по окремих файлах у `shop/src/store/`: `actions.js` (типи й action creators), `reducers.js`, `store.js`.
+- **Item → «Add to cart»**: `useDispatch()` відправляє action `addPlane(plane, shares, handover)`, reducer кладе літак у store, після цього відкривається кошик.
+- **Cart**: рядки беруться зі store хуком `useSelector()`; кнопки «+» / «−» (частка літака) і «Remove» відправляють actions `setShares` і `removePlane`. Функція `connect()` не використовується.
+- У меню біля «Cart» показується кількість літаків у кошику, під таблицею — загальна сума.
+
+## Структура репозиторію
+
+| Папка | Лабораторні | Що всередині |
+|-------|-------------|--------------|
+| `site/` | 1–2 | лендинг Landie за макетом Figma: HTML + CSS |
+| `planes-app/` | 3–5 | CRUD-застосунок на чистому JavaScript |
+| `api/` | 5, 9 | REST API на Node.js (`http`), дані в `planes.json` |
+| `shop/` | 6–10 | SPA на React: router, axios, redux |
