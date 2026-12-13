@@ -15,6 +15,7 @@
 | 1 | Simple landing page | `site/` | `lab-1` |
 | 2 | Advanced landing: адаптивність, гамбургер, анімації | `site/` | `lab-2` |
 | 3 | CRUD JS App: View page | `planes-app/` | `lab-3` |
+| 4 | CRUD JS App: Create/Edit pages | `planes-app/` | `lab-4` |
 
 ## Lab 1. Simple landing page
 
@@ -49,3 +50,12 @@
 Рядки таблиці створюються через `Array.map()` і вставляються в DOM (`querySelector`, `innerHTML`). Логіка — у `scripts/view.js`.
 
 Запуск: відкрити `planes-app/index.html`.
+
+## Lab 4. CRUD JavaScript App: Create/Edit Pages
+
+- Нові сторінки `create.html` і `edit.html?id=…`; обидві обслуговує `scripts/planeForm.js`.
+- Формат даних заданий **HTML-атрибутами** полів: `required`, `minlength`, `maxlength`, `pattern`, `min`, `max`, `step`, `type="number"`. Стандартні підказки браузера вимкнені (`novalidate`), натомість скрипт читає `field.validity` і складає список помилок.
+- Помилки та успішне збереження показує **власне модальне вікно** на нативному елементі `<dialog>` (`scripts/notice.js`, стилі та анімація — у `styles/form.css`), а не `alert()`.
+- Поки немає сервера, літаки зберігаються в `localStorage` (`scripts/planeStore.js`).
+
+Запуск: відкрити `planes-app/index.html` → «Add plane» або «Edit» у рядку таблиці.

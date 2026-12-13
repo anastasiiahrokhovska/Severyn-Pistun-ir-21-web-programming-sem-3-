@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New plane — Aircraft registry</title>
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/form.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar__logo">Aircraft registry</span>
+    <nav class="topbar__nav">
+      <a class="topbar__link" href="index.html">All planes</a>
+      <a class="topbar__link topbar__link--current" href="create.html">Add plane</a>
+    </nav>
+  </header>
+
+  <main class="content content--narrow">
+    <h1 class="content__title">New plane</h1>
+    <form class="plane-form" id="plane-form" data-page="create" novalidate>
+      <div class="plane-form__row">
+        <label class="plane-form__label" for="name">Name</label>
+        <input class="field" id="name" name="name" type="text" data-title="Name"
+               placeholder="Boeing 737-800" required minlength="4" maxlength="80"
+               pattern="[A-ZА-ЯІЇЄҐ][A-Za-zА-Яа-яІіЇїЄєҐґ0-9' .\-]*">
+        <small class="plane-form__hint">Model of the aircraft, starts with a capital letter</small>
+      </div>
+      <div class="plane-form__row">
+        <label class="plane-form__label" for="passengers">Number of passengers</label>
+        <input class="field" id="passengers" name="passengers" type="number" data-title="Number of passengers"
+               placeholder="180" required min="1" max="1000" step="1">
+        <small class="plane-form__hint">Whole number from 1 to 1000</small>
+      </div>
+      <div class="plane-form__row">
+        <label class="plane-form__label" for="fuelCapacity">Fuel tank volume, L</label>
+        <input class="field" id="fuelCapacity" name="fuelCapacity" type="number" data-title="Fuel tank volume"
+               placeholder="26000" required min="100" max="500000" step="50">
+        <small class="plane-form__hint">From 100 to 500 000 L, step 50 L</small>
+      </div>
+      <div class="plane-form__buttons">
+        <button class="action" type="submit">Add plane</button>
+        <a class="action action--plain" href="index.html">Back to list</a>
+      </div>
+    </form>
+  </main>
+
+  <dialog class="notice" id="notice">
+    <h2 class="notice__title"></h2>
+    <ul class="notice__body"></ul>
+    <form method="dialog">
+      <button class="action" type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <script src="scripts/planes.js"></script>
+  <script src="scripts/planeStore.js"></script>
+  <script src="scripts/notice.js"></script>
+  <script src="scripts/planeForm.js"></script>
+</body>
+</html>

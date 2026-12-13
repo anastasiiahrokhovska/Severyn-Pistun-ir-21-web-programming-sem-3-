@@ -8,8 +8,9 @@ const sortField = document.querySelector('#sort-field');
 const totalButton = document.querySelector('#total-button');
 const totalOutput = document.querySelector('#total-output');
 
-// current state of the page
+// current state of the page; the planes come from localStorage (scripts/planeStore.js)
 const state = {
+  planes: planeStore.readAll(),
   query: '',
   sort: 'none',
 };
@@ -23,7 +24,7 @@ const comparators = {
 
 function selectPlanes() {
   const query = state.query.toLowerCase();
-  const result = PLANES.filter((plane) => plane.name.toLowerCase().includes(query));
+  const result = state.planes.filter((plane) => plane.name.toLowerCase().includes(query));
   const comparator = comparators[state.sort];
   return comparator ? result.slice().sort(comparator) : result;
 }
@@ -35,6 +36,11 @@ function createRow(plane, index) {
       <td>${plane.name}</td>
       <td>${plane.passengers}</td>
       <td>${plane.fuelCapacity}</td>
+      <td>
+        <div class="planes__actions">
+          <a class="action action--plain" href="edit.html?id=${plane.id}">Edit</a>
+        </div>
+      </td>
     </tr>`;
 }
 
